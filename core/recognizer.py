@@ -11,6 +11,8 @@ class FaceRecognizer:
         self.threshold = threshold
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+        torch.hub.set_dir("models/recognizer")      
+
         self.model = InceptionResnetV1(pretrained="vggface2").eval().to(self.device)
 
         self.names: list[str] = []
@@ -18,7 +20,7 @@ class FaceRecognizer:
 
         if db_path is not None:
             if not os.path.exists(db_path):
-                raise FileNotFoundError(f"База лиц не найдена: {db_path}. Сначала запусти enroll.py")
+                FileNotFoundError(f"База лиц не найдена: {db_path}. Сначала запусти enroll.py")
             with open(db_path, "rb") as f:
                 data = pickle.load(f)
                 self.names = data["names"]
