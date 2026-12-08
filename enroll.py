@@ -5,6 +5,8 @@ import numpy as np
 from core import FaceDetector, FaceRecognizer
 
 dataset_dir = Path("dataset")
+if not dataset_dir.exists():
+    dataset_dir.mkdir(exist_ok=True)
 detector = FaceDetector(conf=0.6)
 recognizer = FaceRecognizer(db_path=None)
 
@@ -26,7 +28,11 @@ for person_dir in dataset_dir.iterdir():
             print(f"[Пропуск] Лицо не найдено на {img_path}")
             continue
 
-        x1, y1, x2, y2, _ = faces[0]
+
+        main_face = max(faces, key=lambda box: (box[2] * box[0]) - (box[3] * box[1]))
+
+
+        x1, y1, x2, y2, _ = main_face
         h, w = img.shape[:2]
         face_crop = img[max(0, y1):min(h, y2), max(0, x1):min(w, x2)]
 
