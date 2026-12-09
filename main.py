@@ -39,7 +39,7 @@ for frame in stream.start():
     
     missing = tracker.track(names)
     
-    print(f"Камера потеряла: {', '.join(names)}")
+    print(f"Камера потеряла: {', '.join(missing)}")
 
     cv2.imshow("Stream", frame)
     if cv2.waitKey(1) & 0xFF == ord("q"):
